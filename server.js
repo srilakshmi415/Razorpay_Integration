@@ -132,7 +132,7 @@ app.use(
 
 
 app.post("/razorpay-webhook", (req, res) => {
-  console.log("🔔 Webhook hit!");
+  console.log(" Webhook hit!");
 
   const razorpaySecret = "12345678";
   const signature = req.headers["x-razorpay-signature"];
@@ -143,33 +143,33 @@ app.post("/razorpay-webhook", (req, res) => {
     .digest("hex");
 
   if (signature !== expectedSignature) {
-    console.log("❌ Invalid signature");
+    console.log(" Invalid signature");
     return res.status(400).send("Invalid signature");
   }
 
-  console.log("✔ Signature verified");
-  console.log("📦 Webhook body:", req.body);
+  console.log(" Signature verified");
+  console.log(" Webhook body:", req.body);
 
   switch (req.body.event) {
     case "payment.captured":
       const pay = req.body.payload.payment.entity;
 
-      console.log("💰 Payment Captured:", pay.id);
-      console.log("💵 Amount:", pay.amount / 100, "INR");
-      console.log("📧 Email:", pay.email);
-      console.log("📱 Contact:", pay.contact);
-      console.log("💳 Method:", pay.method);
-      console.log("🏦 Bank:", pay.bank);
-      console.log("🔗 Order ID:", pay.order_id);
+      console.log("Payment Captured:", pay.id);
+      console.log(" Amount:", pay.amount / 100, "INR");
+      console.log(" Email:", pay.email);
+      console.log(" Contact:", pay.contact);
+      console.log(" Method:", pay.method);
+      console.log(" Bank:", pay.bank);
+      console.log(" Order ID:", pay.order_id);
 
       break;
 
-    case "payment.authorized":
-      console.log("ℹ️ Payment Authorized");
+    case "qr_code.created":
+      console.log("QR Code Created:", req.body.payload.qr_code.entity.id);
       break;
 
     default:
-      console.log("ℹ️ Other Event:", req.body.event);
+      console.log("Other Event:", req.body.event);
   }
 
   res.status(200).json({ status: "ok" });
@@ -181,5 +181,5 @@ app.post("/razorpay-webhook", (req, res) => {
 const PORT = 3000;
 
 app.listen(PORT, () => {
-  console.log(`🚀 Server running on http://localhost:${PORT}`);
+  console.log(` Server running on http://localhost:${PORT}`);
 });
