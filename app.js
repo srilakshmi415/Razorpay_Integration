@@ -65,6 +65,6 @@ app.get("/api/payment/:paymentId", (req, res) => {
 });
 
 app.listen(3000, () => {
-  console.log(`🚀 Server: http://localhost:3000`);
-  console.log(`📡 Frontend polls: http://localhost:3000/api/live-payments`);
+  console.log(` Server: http://localhost:3000`);
+  console.log(` Frontend polls: http://localhost:3000/api/live-payments`);
 });
